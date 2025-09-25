@@ -3,7 +3,7 @@ import matplotlib.pyplot as plt
 
 # --- 文件路径定义 ---
 TRUTH_PATH = "./input_multi/test_y.txt"
-PRED_PATH  = "./output/LSEpredict.npy" # 默认评测LSE的结果
+PRED_PATH  = "./output_multi/LSEpredict.npy" # 默认评测LSE的结果
 TEST_X_PATH = "./input_multi/test_X.txt"
 TRAIN_PATH = "./input_multi/train.txt"
 
@@ -54,25 +54,26 @@ def main():
     # --- 2. 尝试加载用于绘图的数据 ---
     X_test_plot, y_train_plot, X_train_plot = None, None, None
     try:
-        X_test = np.loadtxt(TEST_X_PATH, dtype=np.float64)
-        if X_test.ndim == 1 and X_test.shape[1] == 1:
+        X_test = np.loadtxt(TEST_X_PATH, dtype=np.float64, ndmin=2)
+        # if X_test.ndim == 1 and X_test.shape[1] == 1:
+        if X_test.shape[1] ==1:
             X_test_plot = X_test.flatten()
     except (FileNotFoundError, IOError):
         print(f"[Warning] '{TEST_X_PATH}' not found, skipping test data points in plot.")
 
     try:
-        train_data = np.loadtxt(TRAIN_PATH, dtype=np.float64)
+        train_data = np.loadtxt(TRAIN_PATH, dtype=np.float64, ndmin=2)
         # 假设最后一列是y，其余是X
         X_train_raw = train_data[:, :-1]
         y_train_plot = train_data[:, -1]
         # 同样只取第一维特征
-        if X_train_raw.ndim == 1 and X_train_raw.shape[1] == 1:
+        if X_train_raw.ndim == 1 or X_train_raw.shape[1] == 1:
             X_train_plot = X_train_raw[:, 0]
     except (FileNotFoundError, IOError):
         print(f"[Warning] '{TRAIN_PATH}' not found, skipping train data points in plot.")
     
     # --- 3. 调用绘图函数 ---
-    if X_train_raw.ndim == 1 and X_train_raw.shape[1] == 1:
+    if X_train_raw.ndim == 1 or X_train_raw.shape[1] == 1:
         plot_results(X_train_plot, y_train_plot, X_test_plot, y_true, y_pred)
 
 if __name__ == "__main__":
