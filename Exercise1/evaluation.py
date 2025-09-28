@@ -3,10 +3,10 @@ import matplotlib.pyplot as plt
 import os
 
 # --- 文件路径定义 ---
-TRUTH_PATH = "./input_multi/test_y.txt"
-PRED_PATH  = "./output_multi/LSEpredict.npy" # 默认评测LSE的结果
-TEST_X_PATH = "./input_multi/test_X.txt"
-TRAIN_PATH = "./input_multi/train.txt"
+TRUTH_PATH = "./input/test_y.txt"
+PRED_PATH  = "./output/LSEpredict.npy" # 默认评测LSE的结果
+TEST_X_PATH = "./input/test_X.txt"
+TRAIN_PATH = "./input/train.txt"
 
 def rmse(y_true: np.ndarray, y_pred: np.ndarray) -> float:
     """计算均方根误差 (RMSE)"""
