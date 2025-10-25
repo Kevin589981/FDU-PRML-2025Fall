@@ -1,11 +1,11 @@
 import numpy as np
-import accuracy_error_groundtruth as acc_err      # accuracy / MSE
-import evaluation_metrics_grountruth as eval        # precision / recall / f1
+import accuracy_error as acc_err      # accuracy / MSE
+import evaluation_metrics as eval        # precision / recall / f1
 from datetime import datetime
 
 # ============== 学生信息（请填写） ==============
-STUDENT_NAME = "张三"   # 例如：张三
-STUDENT_ID   = "2025123456"   # 例如：2025123456
+STUDENT_NAME = "许志鹏"   # 例如：张三
+STUDENT_ID   = "23307110122"   # 例如：2025123456
 # ==============================================
 
 def test_basic():

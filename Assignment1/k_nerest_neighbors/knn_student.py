@@ -105,6 +105,7 @@ def select_k_by_validation(X_train, y_train, X_val, y_val, ks: List[int], metric
         y_val_pred = knn_predict(X_val, X_train, y_train, k, metric=metric, mode=mode)
         accuracy = np.sum(y_val_pred == y_val) / y_val.shape[0]
         accs.append(accuracy)
+        print(f"[Validation] k={k}, acc={accuracy:.4f}")
     best_k = ks[np.argmax(accs)]
     return best_k, accs
     # =========================================================

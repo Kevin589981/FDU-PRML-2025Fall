@@ -32,7 +32,11 @@ def test_dt_classification():
 
 	for crit in criteria:
 		print(f"\n=== Criterion: {crit} ===")
-		dt_clf = DecisionTreeClassifier(criterion=crit, random_state=0)
+		dt_clf = DecisionTreeClassifier(criterion=crit, splitter='random',
+		max_depth=5, 
+		max_features=0.75,
+		min_impurity_split=0.2,
+		random_state=25) # 42, 25
 		dt_clf.fit(X, y)
 		preds = dt_clf.predict(X_test)
 		acc = (preds == y_test).mean()
