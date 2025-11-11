@@ -1,0 +1,14 @@
+Experiment,Parameter,Best Val Acc,Final Val Acc,Final Val Loss
+Learning Rate,0.0001,0.3874,0.3874,2.1897
+Learning Rate,0.001,0.6996,0.6996,0.8147
+Learning Rate,0.01,0.8355,0.8334,0.4678
+Learning Rate,0.1,0.8783,0.8783,0.3334
+Batch Size,16,0.8480,0.8473,0.4207
+Batch Size,32,0.8484,0.8473,0.4285
+Batch Size,64,0.8388,0.8388,0.4535
+Batch Size,128,0.8182,0.8182,0.5100
+Architecture,小网络,0.8338,0.8331,0.4701
+Architecture,中网络,0.8338,0.8166,0.4886
+Architecture,大网络,0.8425,0.8425,0.4454
+Optimizer,SGD,0.8381,0.8381,0.4624
+Optimizer,Adam,0.8859,0.8848,0.3345
