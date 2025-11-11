@@ -33,11 +33,13 @@ def svm_loss_naive(W, X, y, reg):
             margin = scores[j] - correct_class_score + 1  # note delta = 1
             if margin > 0:
                 loss += margin
+                dW[:,j]+=X[i]
+                dW[:,y[i]]-=X[i]
 
     loss /= num_train
-
+    dW/=num_train
     loss += reg * np.sum(W * W)
-
+    dW+=2*reg*W
     #############################################################################
     # TODO:                                                                     #
     # 计算损失函数的梯度并将其存储在dW中。                                         #
@@ -46,7 +48,7 @@ def svm_loss_naive(W, X, y, reg):
     #############################################################################
     # *****START OF YOUR CODE (DO NOT DELETE/MODIFY THIS LINE)*****
 
-    pass
+    # pass
 
     # *****END OF YOUR CODE (DO NOT DELETE/MODIFY THIS LINE)*****
 
@@ -61,6 +63,7 @@ def svm_loss_vectorized(W, X, y, reg):
     """
     loss = 0.0
     dW = np.zeros(W.shape)
+    num_train=X.shape[0]
 
     #############################################################################
     # TODO:                                                                     #
@@ -68,8 +71,13 @@ def svm_loss_vectorized(W, X, y, reg):
     #############################################################################
     # *****START OF YOUR CODE (DO NOT DELETE/MODIFY THIS LINE)*****
 
-    pass
-
+    
+    scores=X.dot(W)
+    correct_scores=scores[np.arange(num_train),y].reshape(-1,1)
+    margins=scores-correct_scores+1
+    margins[np.arange(num_train),y]=0
+    loss=np.sum(np.maximum(0,margins))/num_train
+    loss+=reg*np.sum(W*W)
     # *****END OF YOUR CODE (DO NOT DELETE/MODIFY THIS LINE)*****
 
     #############################################################################
@@ -78,10 +86,12 @@ def svm_loss_vectorized(W, X, y, reg):
     # 提示：与其从头计算梯度，重用一些损失计算时的中间值可能更容易                   #
     #############################################################################
     # *****START OF YOUR CODE (DO NOT DELETE/MODIFY THIS LINE)*****
+    mask=(margins>0).astype(int)
 
-    pass
-
+    row_sum=np.sum(mask,axis=1)
+    mask[np.arange(num_train),y]=-row_sum
+    dW=X.T.dot(mask)/num_train
+    dW+=2*reg*W
     # *****END OF YOUR CODE (DO NOT DELETE/MODIFY THIS LINE)*****
-
     return loss, dW
 
